@@ -25,26 +25,46 @@ Built for **CET251, Introduction to Artificial Intelligence** (Project 13) at El
 
 <img src="docs/screenshots/mobile-home.jpg" width="220" alt="Home page on a phone"> <img src="docs/screenshots/mobile-recommendations.jpg" width="220" alt="Recommendations on a phone">
 
-## Run the website
+## How to run it
 
-The site is plain HTML, CSS and JavaScript, with no build step. It needs a local server because browsers block data files on pages opened directly from disk:
+You need [Python 3.10 or newer](https://www.python.org/downloads/) and, for the first step, [Git](https://git-scm.com/downloads).
+
+**1. Get the project**
+
+```
+git clone https://github.com/20-abdelaziz/cineai-movie-recommender.git
+cd cineai-movie-recommender
+```
+
+Without Git, choose **Code → Download ZIP** on GitHub, extract it, and open a terminal in that folder.
+
+**2. Start the website**
 
 ```
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+**3. Open it**
 
-## Run the Python version
+Go to <http://localhost:8000> in your browser. Press `Ctrl+C` in the terminal to stop the site.
+
+The website needs nothing else installed. Opening `index.html` directly won't work, because browsers block the data files.
+
+### Run the Python version (optional)
+
+Install the libraries once:
 
 ```
 pip install -r requirements.txt
-python recommender.py     # interactive command-line recommender
-python evaluate.py        # compares the methods and tests the network
-python generate_data.py   # rebuilds movies_data.json and model.json
 ```
 
-Run `generate_data.py` again after changing `movies.csv` or the model, so that the website matches.
+Then run any of these:
+
+| Command | What it does |
+|---|---|
+| `python recommender.py` | Asks what you like and recommends films in the terminal |
+| `python evaluate.py` | Compares the methods and tests the network |
+| `python generate_data.py` | Rebuilds the website's data after you change `movies.csv` or the model |
 
 ## Movie posters
 
@@ -65,18 +85,6 @@ Films without a poster show a coloured title card instead. Posters belong to the
 | Neural network | Estimates whether a film is a hit (rated 7.5 or higher) | No | No |
 
 The network is a scikit-learn `MLPClassifier` with hidden layers of 16 and 8 neurons. `generate_data.py` exports its trained weights, and the website runs the same network in the browser.
-
-## Results
-
-Measured on 951 held-out films:
-
-| Network | Accuracy | Precision | Recall |
-|---|---|---|---|
-| With rating as an input | 99.3% | 100.0% | 88.7% |
-| Without rating | 94.7% | 80.0% | 25.8% |
-| Always guessing "not a hit" | 93.5% | – | 0.0% |
-
-The "hit" label comes from the rating itself, so the first network mostly relearns the 7.5 cut-off. The second is the fairer test, and it beats guessing only slightly.
 
 ## Limitations
 

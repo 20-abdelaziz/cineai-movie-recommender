@@ -1,11 +1,17 @@
-import pandas as pd
-import numpy as np
 import ast
+import sys
+
+import numpy as np
+import pandas as pd
 from sklearn.preprocessing import MinMaxScaler, LabelEncoder
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.neural_network import MLPClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, precision_score, recall_score
+
+# Windows may default to an encoding that cannot print emoji
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 NN_FEATURES = ["genre_encoded", "rating", "runtime", "popularity", "year"]
 LIKE_THRESHOLD = 7.5   # rating at or above this counts as "will like"
