@@ -9,11 +9,13 @@ Name a film you love and CineAI finds more like it from 4,751 movies, then build
 
 Built for **CET251, Introduction to Artificial Intelligence** (Project 13) at El Sewedy University of Technology.
 
-<a href="docs/demo.mp4"><img src="docs/screenshots/home.jpg" width="800" alt="CineAI home page with a search box and a row of popular film posters"></a>
+<img src="docs/demo.webp" width="800" alt="Demo: searching for Inception, browsing similar films, choosing Family night and editing the watch plan">
 
-[▶ Watch the demo](docs/demo.mp4)
+[▶ Download the full-quality video](docs/demo.mp4?raw=true) (MP4, 34 seconds)
 
 ## Screenshots
+
+<img src="docs/screenshots/home.jpg" width="800" alt="Home page with a search box and a row of popular film posters">
 
 | Recommendations | Watch plan |
 |---|---|
