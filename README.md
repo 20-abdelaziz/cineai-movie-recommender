@@ -1,6 +1,11 @@
 # CineAI: Movie Recommender and Watch Planner
 
-Pick films you like, set your limits, and compare three AI methods on 4,751 movies. CineAI then turns the results into a weekly watch plan.
+Name a film you love and CineAI finds more like it from 4,751 movies, then builds a weekly watch plan. Three AI methods do the work, and the site shows how they compare.
+
+- **Instant results:** recommendations update with every film or filter you choose.
+- **Moods:** one tap for a feel-good, scary or family film.
+- **Watch plan:** add films, swap them, and copy the plan.
+- **Remembers you:** your choices stay in your browser and are not sent anywhere.
 
 Built for **CET251, Introduction to Artificial Intelligence** (Project 13) at El Sewedy University of Technology.
 
@@ -37,10 +42,10 @@ Films without a poster show a coloured title card instead. Posters belong to the
 
 ## How it works
 
-| Method | What it does | Needs liked films | Uses your limits |
+| Method | What it does | Needs liked films | Uses your filters |
 |---|---|---|---|
-| Cosine similarity | Averages the films you like and finds the closest ones by genre, rating, runtime, popularity and year | Yes | No |
-| Rule-based | Keeps films that meet every limit and have at least 50 votes, then sorts by rating | No | Yes |
+| Cosine similarity | Averages the films you like and finds the closest ones by genre, rating, runtime, popularity and year | Yes | On the website only, with the same 50-vote minimum |
+| Rule-based | Keeps films that meet every filter and have at least 50 votes, then sorts by rating | No | Yes |
 | Neural network | Estimates whether a film is a hit (rated 7.5 or higher) | No | No |
 
 The network is a scikit-learn `MLPClassifier` with hidden layers of 16 and 8 neurons. `generate_data.py` exports its trained weights, and the website runs the same network in the browser.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CineAI: Movie Recommender and Watch Planner</title>
-<meta name="description" content="Pick films you like and get recommendations from cosine similarity, rule-based filtering and a neural network, plus a weekly watch plan.">
+<meta name="description" content="Pick films you like and get instant recommendations and a weekly watch plan, powered by three AI methods.">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6bea'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,88 +14,69 @@
 </head>
 <body>
 
-<a class="skip-link" href="#results">Skip to results</a>
+<a class="skip-link" href="#results">Skip to recommendations</a>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
 <header class="header">
   <a class="logo" href="./"><span>Cine</span>AI</a>
-  <nav><a href="#about">How it works</a></nav>
+  <nav aria-label="Sections">
+    <a href="#results">For you</a>
+    <a href="#plan">Watch plan</a>
+    <a href="#ai">The AI</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <h1>What should you watch next?</h1>
-  <p>Choose a few films you love, set your limits, and compare three AI methods on <span id="movie-count">thousands of</span> movies.</p>
-</section>
+<main>
+  <section class="hero">
+    <h1>What should you watch next?</h1>
+    <p>Name a film you love and we’ll find more like it.</p>
+    <div class="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input type="text" id="liked-input" placeholder="Search 4,700+ films" autocomplete="off" aria-label="Search for a film you love"
+             role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <ul class="suggestions" id="suggestions" role="listbox" aria-label="Matching films" hidden></ul>
+    </div>
+    <ul class="liked" id="liked" aria-label="Films you love"></ul>
+    <a class="btn-primary" id="jump" href="#results" hidden>See my recommendations</a>
+  </section>
 
-<div class="layout">
-  <form class="panel" id="prefs" aria-label="Your preferences">
-    <div class="field">
-      <label for="liked-input">Films you like</label>
-      <div class="search">
-        <input type="text" id="liked-input" placeholder="Search by title" autocomplete="off"
-               role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
-        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Matching films" hidden></ul>
+  <section class="block" aria-labelledby="popular-title">
+    <h2 id="popular-title" class="small-title">Or tap the ones you love</h2>
+    <div class="shelf" id="picks"></div>
+  </section>
+
+  <section class="block filters" aria-label="Filters">
+    <div class="moods" id="moods" role="group" aria-label="What are you in the mood for?"></div>
+    <div class="chips" id="genres" role="group" aria-label="Genres"></div>
+    <details class="more">
+      <summary>More filters <span id="filter-summary"></span></summary>
+      <div class="more-grid">
+        <div>
+          <label for="rating">Minimum rating <output id="rating-val" for="rating"></output></label>
+          <input type="range" id="rating" min="0" max="8" step="0.5">
+        </div>
+        <div>
+          <label for="runtime">Longest runtime <output id="runtime-val" for="runtime"></output></label>
+          <input type="range" id="runtime" min="60" max="240" step="10">
+        </div>
+        <label class="switch"><span>Family friendly only</span><input type="checkbox" id="family" role="switch"></label>
       </div>
-      <ul class="liked" id="liked" aria-label="Films you added"></ul>
-    </div>
+    </details>
+    <button type="button" class="btn-text" id="reset" hidden>Clear filters</button>
+  </section>
 
-    <fieldset class="field">
-      <legend>Genres</legend>
-      <div class="chips" id="genres"></div>
-    </fieldset>
+  <div id="results" tabindex="-1"><p class="block empty" role="status">Loading films…</p></div>
 
-    <div class="field">
-      <label for="rating">Minimum rating <output id="rating-val" for="rating"></output></label>
-      <input type="range" id="rating" min="0" max="9" step="0.5" value="6">
-    </div>
+  <section class="block" id="plan" aria-labelledby="plan-title" hidden></section>
 
-    <div class="field">
-      <label for="runtime">Longest runtime <output id="runtime-val" for="runtime"></output></label>
-      <input type="range" id="runtime" min="60" max="240" step="10" value="240">
-    </div>
-
-    <div class="field">
-      <label for="sessions">Films per week</label>
-      <select id="sessions">
-        <option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option>
-      </select>
-    </div>
-
-    <label class="switch">
-      <span>Family friendly only</span>
-      <input type="checkbox" id="family" role="switch">
-    </label>
-
-    <button class="btn-primary" type="submit" id="run" disabled>Get recommendations</button>
-    <button class="btn-text" type="button" id="reset">Reset preferences</button>
-  </form>
-
-  <main class="results" id="results" tabindex="-1">
-    <p class="status" role="status">Loading movies…</p>
-  </main>
-</div>
-
-<section class="about" id="about">
-  <h2>How it works</h2>
-  <div class="about-grid">
-    <article>
-      <h3>Cosine similarity</h3>
-      <p>Averages the films you like into one profile, then ranks every film by how closely its genre, rating, runtime, popularity and year match.</p>
-    </article>
-    <article>
-      <h3>Rule-based filter</h3>
-      <p>Keeps only films that meet every limit you set, then sorts by rating. It needs no history, so it works from the first visit.</p>
-    </article>
-    <article>
-      <h3>Neural network</h3>
-      <p>A small network trained in Python with scikit-learn. Its real weights run in your browser and estimate whether each film is a likely hit.</p>
-    </article>
-  </div>
-</section>
+  <section class="block ai" id="ai" aria-labelledby="ai-title" hidden></section>
+</main>
 
 <footer class="footer">
   <p>Movie data: TMDB 5000 Movie Dataset. Posters: Wikipedia, © their respective owners. This product uses TMDB data but is not endorsed or certified by TMDB.</p>
 </footer>
 
+<div class="toast" id="toast" role="status"></div>
 <dialog class="details" id="details" aria-labelledby="details-title"></dialog>
 
 <script src="app.js"></script>
