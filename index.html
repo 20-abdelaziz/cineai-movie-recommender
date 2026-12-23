@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineAI: Movie Recommender and Watch Planner</title>
+<meta name="description" content="Pick films you like and get recommendations from cosine similarity, rule-based filtering and a neural network, plus a weekly watch plan.">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6bea'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#results">Skip to results</a>
+
+<header class="header">
+  <a class="logo" href="./"><span>Cine</span>AI</a>
+  <nav><a href="#about">How it works</a></nav>
+</header>
+
+<section class="hero">
+  <h1>What should you watch next?</h1>
+  <p>Choose a few films you love, set your limits, and compare three AI methods on <span id="movie-count">thousands of</span> movies.</p>
+</section>
+
+<div class="layout">
+  <form class="panel" id="prefs" aria-label="Your preferences">
+    <div class="field">
+      <label for="liked-input">Films you like</label>
+      <div class="search">
+        <input type="text" id="liked-input" placeholder="Search by title" autocomplete="off"
+               role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Matching films" hidden></ul>
+      </div>
+      <ul class="liked" id="liked" aria-label="Films you added"></ul>
+    </div>
+
+    <fieldset class="field">
+      <legend>Genres</legend>
+      <div class="chips" id="genres"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="rating">Minimum rating <output id="rating-val" for="rating"></output></label>
+      <input type="range" id="rating" min="0" max="9" step="0.5" value="6">
+    </div>
+
+    <div class="field">
+      <label for="runtime">Longest runtime <output id="runtime-val" for="runtime"></output></label>
+      <input type="range" id="runtime" min="60" max="240" step="10" value="240">
+    </div>
+
+    <div class="field">
+      <label for="sessions">Films per week</label>
+      <select id="sessions">
+        <option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option>
+      </select>
+    </div>
+
+    <label class="switch">
+      <span>Family friendly only</span>
+      <input type="checkbox" id="family" role="switch">
+    </label>
+
+    <button class="btn-primary" type="submit" id="run" disabled>Get recommendations</button>
+    <button class="btn-text" type="button" id="reset">Reset preferences</button>
+  </form>
+
+  <main class="results" id="results" tabindex="-1">
+    <p class="status" role="status">Loading movies…</p>
+  </main>
+</div>
+
+<section class="about" id="about">
+  <h2>How it works</h2>
+  <div class="about-grid">
+    <article>
+      <h3>Cosine similarity</h3>
+      <p>Averages the films you like into one profile, then ranks every film by how closely its genre, rating, runtime, popularity and year match.</p>
+    </article>
+    <article>
+      <h3>Rule-based filter</h3>
+      <p>Keeps only films that meet every limit you set, then sorts by rating. It needs no history, so it works from the first visit.</p>
+    </article>
+    <article>
+      <h3>Neural network</h3>
+      <p>A small network trained in Python with scikit-learn. Its real weights run in your browser and estimate whether each film is a likely hit.</p>
+    </article>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Movie data: TMDB 5000 Movie Dataset. This product uses TMDB data but is not endorsed or certified by TMDB.</p>
+</footer>
+
+<dialog class="details" id="details" aria-labelledby="details-title"></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
