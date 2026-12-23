@@ -13,6 +13,7 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)}
 let movies = [];
 let byId = new Map();
 let network = null;
+let posters = {}; // film id -> image link, from fetch_posters.py
 let features = null;
 let prefs = { ...DEFAULTS };
 let planText = '';
@@ -217,8 +218,12 @@ function setupSearch() {
 const hue = m => Math.round(network.genres.indexOf(m.genre) * 137.5) % 360;
 const percent = v => `${(v * 100).toFixed(1)}%`;
 
+// The title and year stay underneath, so they show if there is no image or it fails to load
+const posterInner = m => `<b>${escapeHtml(m.title)}</b><small>${m.year}</small>${posters[m.id]
+  ? `<img src="${escapeHtml(posters[m.id])}" alt="" loading="lazy" onerror="this.remove()">` : ''}`;
+
 const poster = (m, attrs) =>
-  `<button type="button" class="poster" style="--hue:${hue(m)}" ${attrs}><b>${escapeHtml(m.title)}</b><small>${m.year}</small></button>`;
+  `<button type="button" class="poster" style="--hue:${hue(m)}" ${attrs}>${posterInner(m)}</button>`;
 
 const meta = m =>
   `<p class="meta"><span class="star">★ ${m.rating.toFixed(1)}</span> · ${escapeHtml(m.genre)} · ${m.year} · ${m.runtime} min</p>`;
@@ -340,7 +345,7 @@ function openDetails(id) {
   const liked = prefs.liked.includes(id);
   $('details').innerHTML = `
     <div class="details-grid">
-      <div class="poster" style="--hue:${hue(m)}" aria-hidden="true"><b>${escapeHtml(m.title)}</b><small>${m.year}</small></div>
+      <div class="poster" style="--hue:${hue(m)}" aria-hidden="true">${posterInner(m)}</div>
       <div>
         <h2 id="details-title">${escapeHtml(m.title)}</h2>
         ${meta(m)}
@@ -412,6 +417,7 @@ async function start() {
     $('results').innerHTML = `<p class="empty">The movie data couldn’t be loaded. If you opened this file directly, run <code>python -m http.server</code> in the project folder and visit <code>http://localhost:8000</code>.</p>`;
     return;
   }
+  try { posters = await fetchJson('posters.json'); } catch { /* posters are optional */ }
   byId = new Map(movies.map(m => [m.id, m]));
   features = buildFeatureMatrix(movies, network.genres);
   $('movie-count').textContent = movies.length.toLocaleString('en');

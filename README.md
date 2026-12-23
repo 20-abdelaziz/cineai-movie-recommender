@@ -25,6 +25,16 @@ python generate_data.py   # rebuilds movies_data.json and model.json
 
 Run `generate_data.py` again after changing `movies.csv` or the model, so that the website matches.
 
+## Movie posters
+
+Poster images load from Wikipedia, so they need an internet connection. The links are already saved in `posters.json`. To rebuild them, delete that file and run this (free, no account or key):
+
+```
+python fetch_posters.py
+```
+
+Films without a poster show a coloured title card instead. Posters belong to their respective copyright holders and are shown here for a non-commercial student project.
+
 ## How it works
 
 | Method | What it does | Needs liked films | Uses your limits |
@@ -62,8 +72,9 @@ The "hit" label comes from the rating itself, so the first network mostly relear
 | `recommender.py` | The three methods and the command-line app |
 | `evaluate.py` | Method comparison and network test |
 | `generate_data.py` | Builds the website's JSON files |
+| `fetch_posters.py`, `posters.json` | Finds poster images on Wikipedia, and the saved image links |
 | `movies.csv` | TMDB 5000 Movie Dataset |
 
 ## Data
 
-Movie data comes from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata). This product uses TMDB data but is not endorsed or certified by TMDB.
+Movie data comes from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), and poster images come from Wikipedia. This product uses TMDB data but is not endorsed or certified by TMDB.

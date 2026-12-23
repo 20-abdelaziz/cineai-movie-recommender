@@ -98,12 +98,13 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent2); c
 
 /* Posters: typographic, coloured by genre (--hue is set in app.js) */
 .poster {
-  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
   aspect-ratio: 2 / 3; width: 100%; padding: 12px; overflow: hidden; text-align: left;
   border: 0; border-radius: 10px; color: #fff;
   background: linear-gradient(165deg, hsl(var(--hue) 48% 36%), hsl(var(--hue) 55% 13%));
 }
 .poster b { font: 400 1.15rem/1.15 var(--serif); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .poster small { font-size: 12px; opacity: 0.88; }
 
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
@@ -189,7 +190,7 @@ td { font-variant-numeric: tabular-nums; }
   .plan li { grid-template-columns: 1fr auto; gap: 2px 12px; }
   .plan .day { grid-column: 1 / -1; font-size: 14px; }
   .details-grid { grid-template-columns: 1fr; }
-  .details .poster { display: none; }
+  .details .poster { width: 130px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
