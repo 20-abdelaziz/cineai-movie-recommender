@@ -9,6 +9,20 @@ Name a film you love and CineAI finds more like it from 4,751 movies, then build
 
 Built for **CET251, Introduction to Artificial Intelligence** (Project 13) at El Sewedy University of Technology.
 
+<a href="docs/demo.mp4"><img src="docs/screenshots/home.jpg" width="800" alt="CineAI home page with a search box and a row of popular film posters"></a>
+
+[▶ Watch the demo](docs/demo.mp4)
+
+## Screenshots
+
+| Recommendations | Watch plan |
+|---|---|
+| <img src="docs/screenshots/recommendations.jpg" width="400" alt="Top pick and films similar to Inception"> | <img src="docs/screenshots/watch-plan.jpg" width="400" alt="A film for each day of the week"> |
+
+**On a phone**
+
+<img src="docs/screenshots/mobile-home.jpg" width="220" alt="Home page on a phone"> <img src="docs/screenshots/mobile-recommendations.jpg" width="220" alt="Recommendations on a phone">
+
 ## Run the website
 
 The site is plain HTML, CSS and JavaScript, with no build step. It needs a local server because browsers block data files on pages opened directly from disk:
@@ -79,6 +93,7 @@ The "hit" label comes from the rating itself, so the first network mostly relear
 | `generate_data.py` | Builds the website's JSON files |
 | `fetch_posters.py`, `posters.json` | Finds poster images on Wikipedia, and the saved image links |
 | `movies.csv` | TMDB 5000 Movie Dataset |
+| `docs/` | Screenshots and demo video |
 
 ## Data
 
